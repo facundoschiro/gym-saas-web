@@ -1,26 +1,11 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/*
+  Since we are using next-themes for class-based Light/Dark mode,
+  all explicit background variables have been removed from :root.
+  We explicitly define the `dark` variant above using `@custom-variant`
+  so Tailwind CSS v4 responds to the `.dark` class on the <html> tag,
+  rather than defaulting to the OS media query setting.
+*/
