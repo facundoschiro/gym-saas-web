@@ -16,6 +16,7 @@ interface RoutineItem {
   reps: string;
   rest_time_seconds: number;
   target_weight: number;
+  rir?: number;
 }
 
 const DAYS_OF_WEEK: Record<number, string> = {
@@ -281,6 +282,11 @@ export default function RoutinesPage() {
                              <div className="bg-zinc-100 dark:bg-zinc-800 px-3 py-1.5 rounded-md border border-zinc-200 dark:border-zinc-700 flex items-center gap-1.5">
                                <span className="text-zinc-900 dark:text-zinc-200">{item.rest_time_seconds}s</span> Descanso
                              </div>
+                             {item.rir !== undefined && item.rir !== null ? (
+                               <div className="bg-emerald-50 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-400 px-3 py-1.5 rounded-md border border-emerald-200 dark:border-emerald-400/20 shadow-sm flex items-center gap-1.5">
+                                 RIR: <span className="text-emerald-900 dark:text-emerald-300">{item.rir}</span>
+                               </div>
+                             ) : null}
                              {item.target_weight > 0 ? (
                                <div className="bg-emerald-50 dark:bg-emerald-400/10 text-emerald-700 dark:text-emerald-400 px-3 py-1.5 rounded-md border border-emerald-200 dark:border-emerald-400/20 shadow-sm flex items-center gap-1.5">
                                  Objetivo: <span className="text-emerald-900 dark:text-emerald-300">{item.target_weight}kg</span>
